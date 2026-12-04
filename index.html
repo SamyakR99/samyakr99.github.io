@@ -183,6 +183,35 @@
                 margin-bottom: 1rem;
             }
         }
+
+        .connect4-feature {
+            margin: 0 auto 2.5rem;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: minmax(140px, 30%) 1fr;
+            align-items: center;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+        .connect4-feature img { width: 100%; height: 100%; object-fit: cover; }
+        .connect4-copy { padding: 1.25rem 1.5rem; }
+        .connect4-copy h3 { margin: 0 0 .4rem; font-size: 1.35rem; font-weight: 600; }
+        .connect4-copy p { margin: 0 0 .8rem; line-height: 1.45; }
+        .connect4-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .connect4-links a {
+            display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .7rem;
+            border: 1px solid var(--border-color); border-radius: 8px; font-weight: 600;
+        }
+        .connect4-links a:hover, .connect4-links a:focus-visible { border-color: currentColor; }
+        .connect4-links span { font-size: .68em; }
+        .connect4-links small { color: var(--text-color); font-weight: 400; }
+        @media (max-width: 600px) {
+            .connect4-feature { grid-template-columns: 1fr; }
+            .connect4-feature img { height: auto; max-height: 190px; }
+            .connect4-copy { padding: 1rem; }
+        }
     </style>
 
     <script>
@@ -282,25 +311,19 @@
         </div>
     </div>
 
-    <section id="demo" class="container my-4" aria-labelledby="demo-heading">
-        <h2 id="demo-heading" class="display-7 mb-2 text-center">Demo</h2>
-        <h3 class="h5 text-center mb-3">ROBOTIS AI Worker Plays Connect-4</h3>
-        <div class="row">
-            <figure class="col-md-6 text-center">
-                <video class="w-100 rounded" controls playsinline preload="metadata" aria-label="Connect-4 on the physical robot">
-                    <source src="videos/video_real(1).mp4" type="video/mp4">
-                    <a href="videos/video_real(1).mp4">Download the physical robot video</a>
-                </video>
-                <figcaption>Physical robot</figcaption>
-            </figure>
-            <figure class="col-md-6 text-center">
-                <video class="w-100 rounded" controls playsinline preload="metadata" aria-label="Connect-4 on the simulation">
-                    <source src="videos/connect4_20261127_135010_680315(1).mp4" type="video/mp4">
-                    <a href="videos/connect4_20261127_135010_680315(1).mp4">Download the simulation video</a>
-                </video>
-                <figcaption>Simulation</figcaption>
-            </figure>
-        </div>
+    <section id="demo" class="container my-4" aria-labelledby="robotics-heading">
+        <h2 id="robotics-heading" class="display-7 text-center mb-3">Robotics Project</h2>
+        <article class="connect4-feature">
+            <img src="videos/connect4-preview.jpg" width="480" height="270" alt="The physical robot at the Connect-4 board">
+            <div class="connect4-copy">
+                <h3>Playing Connect-4 with a Robot</h3>
+                <p>Watch the robot pick up a disk and approach the board, on hardware and in simulation.</p>
+                <div class="connect4-links">
+                    <a href="videos/physical-robot.mp4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Physical robot <small>2.12×</small></a>
+                    <a href="videos/simulation.mp4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Simulation <small>7.36×</small></a>
+                </div>
+            </div>
+        </article>
     </section>
 
     <div class="container">
