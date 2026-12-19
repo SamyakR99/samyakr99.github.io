@@ -5,15 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Part-DINO: Complementing DINO Features with Image Structure for Part Discovery</title>
-  <meta name="description" content="Part-DINO is a training-free framework combining image structure with frozen DINO features for precise and consistent part discovery. NeurIPS 2026.">
+  <meta name="description" content="Part-DINO (NeurIPS 2026): Training-free unsupervised part discovery combining frozen DINO features with low-level image structure boundaries.">
+  <link rel="canonical" href="https://samyakr99.github.io/Part_dino/">
+
+  <!-- Google Scholar Metadata -->
+  <meta name="citation_title" content="Complementing DINO Features with Image Structure for Part Discovery">
+  <meta name="citation_author" content="Rawlekar, Samyak">
+  <meta name="citation_author" content="Paleti, Nikhil Chowdary">
+  <meta name="citation_author" content="Gupta, Amey">
+  <meta name="citation_author" content="Ahuja, Narendra">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+  <meta name="citation_arxiv_id" content="2610.32293">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.32293.pdf">
+
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Part-DINO: Complementing DINO Features with Image Structure for Part Discovery">
   <meta property="og:description" content="Image structure for boundaries. Frozen DINO features for part grouping. A training-free framework for part discovery at NeurIPS 2026.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://samyakr99.github.io/Part_dino/">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Part-DINO — NeurIPS 2026">
   <meta name="twitter:description" content="Complementing DINO Features with Image Structure for Part Discovery.">
-  <!-- Once hosted, add canonical, og:url, and a public absolute og:image URL.
-       Inline figures work in this file, but social-sharing images need a hosted URL. -->
+  
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADUElEQVR42u3cP2tTURjH8XOkfQVmUxCnotjFQergqoO+gFIsARHJ1s7iKJ3t1qEURAh9ATrU1UHp4FJRnCRgt/gKHI7TjTc3ubn33OT8fb6fLW1oSs5zfs9zTkOVAgAAAAAAAAAAAAAAAAAAAAAAAAAkRvMW+HX11mOz6Pt/fnzwuiZrLEmYhY4FBSA8OSgA4cnBDJBh7NukAQng2fj7+7lf791+wgzAzl/979OUBhRAQKF2fdkVlkE2CkA4WkAkA2GodsAxMJPBr+uRkBZAC0Bbpr8+2fW987jaSNFCbNsKBZDQjGC7uG1uBCmAuPu1afFcM+8xLSDP4phZXK21XvSYU4CjGaCqd/5wcZyfjKaf/+yGUkqpp2u76vBiO9g6cAoQjgLgGAjbuKcA0P4oV+n9FACmC+NoVx1eUADpL+i9j1angjKbD3BQALn198GGGg9GU0dDCkBw7y/SwFcSUACppJYxk9QqbvuKr9ne/pWJuAn0FvmDjZX9KH3/m/ZRACRApBZ94KT6vWXaBgkQaQJMThMtBsNi3qimhpgEiP3WrlgY8/mO9e85PhkpdfTTWYHRAjzu/Lod2lgYDha+wB+DhEsiAa49/zLZIb//PkjijbXpx+XndmkTXXo/LaDrwj56Oxvh6oAEcLHbRRbYErvZSQFUF+TyeIuPkTEDEP1iC6ApotskRM4x7zvCxSRAzNO//vXy/4PhnM/l7+xoMQUgfYhLLrFSWdzQCbCSGSDCJOAmsCVz1lfmrC97CLw83tK+UyCVm7+ZHT4c5vmfQstTvsR+b24eZDH9cw8QKhlyKoC6M392yeDwz7EkQOrHqLroj3jXOy8AMclAAhDzFMCSyZBiKqQ68ZMAgnd6tAXQlArX1z8ppcJcCO2/eFXzne1sCoCrYBIgPtVU2Ns8Neoukc8M4GHB62M/T7QAEiAN+1/ftXreG/Xa2e8Q8v/50QIcneX3Nk8NCRChrgvj4pImx52fVQLkvEDiCkB6JJMAnnZ9m0KTkCwcA0kA+r1kJAAFAMmii9Om4cxFC5A8ECZXAC4WKcRr0gK4A+AU4LKAOC0ILACKLtMCKL+xdW+4q/ZRvIbv1+UYCAAAAAAAAAAAAAAAAAAAAAAAAAAA5vkHmKU5VQhYU7sAAAAASUVORK5CYII=">
   <style>
     :root { --bg-color:#fff; --text-color:#333; --heading-color:#111; --link-color:#1772d0; --link-hover:#b06416; --card-bg:#f8f9fa; --analysis-bg:#f0f7ff; --border-color:rgba(0,0,0,.12); --muted:#606873; --shadow:0 4px 6px rgba(0,0,0,.05); }
@@ -305,13 +319,8 @@
 }</textarea>
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
       </section>
-
-      <section class="content-section" id="acknowledgments" aria-labelledby="acknowledgments-heading">
-        <h2 id="acknowledgments-heading">Acknowledgments</h2>
-        <p>This work was supported in part by the Office of Naval Research under Grant N00014-24-1-2169, the IBM-Illinois Discovery Accelerator Institute (IIDAI), and the Amazon–Illinois Center on AI for Interactive Conversational Experiences. This research also utilized resources from the NCSA Delta system, supported by the National Science Foundation under Award OAC-2005572.</p>
-      </section>
+      
     </main>
-    <footer class="footer"><p>The website template was inspired by <a href="https://mgharbi.com/">Michaël Gharbi</a> and <a href="https://dorverbin.github.io/refnerf/">Ref-NeRF</a>.</p></footer>
   </div>
   <script>
     // Add the verified Part-DINO URLs here when available. Relative paths work too,
